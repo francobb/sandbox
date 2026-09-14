@@ -1,5 +1,5 @@
-import viteLogo from './vite.svg'
-import preactLogo from './preact.svg'
+import viteLogo from '../../assets/vite.svg'
+import preactLogo from '../../assets/preact.svg'
 export const data =  [
   {
     "title": "My First Story",

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import checkboxesData from "../../assets/checkboxData.json"
+import checkboxesData from "./data.json"
 
 type CheckboxItem = {
     id: number;
@@ -68,10 +68,10 @@ const toggleNode = (nodes: CheckboxItem[], id: number, checked: boolean): Checkb
                 // checked: updateParent(updatedChildren)
                 checked: (() => {
                     const allChildrenSelected = updatedChildren.every(child => child.checked === true);
-    const noChildrenSelected = updatedChildren.every(child => child.checked === false);
-    if (allChildrenSelected) return true;
-    if (noChildrenSelected) return false;
-    return 'indeterminate';
+                    const noChildrenSelected = updatedChildren.every(child => child.checked === false);
+                    if (allChildrenSelected) return true;
+                    if (noChildrenSelected) return false;
+                    return 'indeterminate';
                 })()
             }
         }

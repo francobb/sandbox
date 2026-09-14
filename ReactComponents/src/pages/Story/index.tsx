@@ -1,5 +1,5 @@
 import preactLogo from '../../assets/preact.svg';
-import {data} from '../../assets/storyData';
+import {data} from './data';
 import './style.css';
 import {useRef, useState} from "preact/hooks";
 
@@ -12,7 +12,7 @@ type IStory = {
   category: string;
 }
 
-export function Story() {
+export default function Story() {
   const [stories, setStories] = useState<IStory[]>(data);
   const fileInputRef = useRef<HTMLInputElement>(null);
 

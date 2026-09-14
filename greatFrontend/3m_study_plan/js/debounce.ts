@@ -19,36 +19,11 @@ function debounce(func: Function, wait: number): Function {
             func.apply(this, args);
         }, wait);
     }
-
 }
-
-describe('debounce', () => {
-    test('can be initialized', () => {
-        const increment = debounce(() => {}, 50);
-        assert.ok(increment);
-    });
-
-    test('executes after duration', (_t, done) => {
-        let i = 0;
-        const increment = debounce(() => {
-            i++;
-        }, 10);
-
-        assert.equal(i, 0);
-        increment();
-        assert.equal(i, 0);
-
-        setTimeout(() => {
-            assert.equal(i, 1);
-            done();
-        }, 20);
-    });
-});
-
 
 export function debounceWithLeadingOption(func: Function, wait: number, options?: { leading?: boolean }): Function {
     const isLeading = options?.leading ?? false;
-    let timeoutId: string | number | NodeJS.Timeout | null | undefined;
+    let timeoutId: number | NodeJS.Timeout | null = null;
 
     return function(this: any, ...args: any[]){
 
@@ -61,6 +36,7 @@ export function debounceWithLeadingOption(func: Function, wait: number, options?
             }
         }, wait);
 
+        // with leading we need to make sure it is the first invocation: hence !timeoutId
         if(isLeading && !timeoutId){
             func.apply(this, args)
         }
@@ -142,3 +118,28 @@ export function debounceWithCancelAndFlush(func: Function, wait: number): Functi
 
     return debounced;
 }
+
+
+describe('debounce', () => {
+    test('can be initialized', () => {
+        const increment = debounce(() => {}, 50);
+        assert.ok(increment);
+    });
+
+    test('executes after duration', (_t, done) => {
+        let i = 0;
+        const increment = debounce(() => {
+            i++;
+        }, 10);
+
+        assert.equal(i, 0);
+        increment();
+        assert.equal(i, 0);
+
+        setTimeout(() => {
+            assert.equal(i, 1);
+            done();
+        }, 20);
+    });
+});
+
